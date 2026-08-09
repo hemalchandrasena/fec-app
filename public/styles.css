@@ -1,0 +1,29 @@
+body {
+  background-color: #f7f9fa;
+}
+
+.navbar {
+  border-radius: 0 !important;
+}
+
+#login-container {
+  max-width: 450px;
+  margin: 4em auto;
+  padding: 2em;
+}
+
+.ui.table th {
+  background-color: #00b5ad !important;
+  color: white !important;
+}
+
+#user-info-tag {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.left.margin {
+  margin-left: 8px !important;
+}

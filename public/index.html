@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Management Portal</title>
+  
+  <!-- Semantic UI CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <div class="ui top fixed menu borderless teal inverted navbar">
+    <div class="ui container">
+      <a class="header item"><i class="database icon"></i> App Portal</a>
+      <div class="right menu">
+        <div class="item" id="user-info-tag" style="display: none;">
+          <span id="user-email-display"></span>
+          <div class="ui left margin tiny label yellow" id="user-role-badge"></div>
+        </div>
+        <div class="item">
+          <button class="ui button basic inverted compact" id="logout-btn" style="display: none;">
+            <i class="sign-out icon"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui main text container" style="margin-top: 6em;">
+
+    <!-- LOGIN CONTAINER -->
+    <div id="login-container" class="ui segment stacked raised">
+      <h2 class="ui teal header center aligned">
+        <i class="lock icon"></i>
+        <div class="content">Log-in to your Account</div>
+      </h2>
+      <form class="ui large form" id="login-form">
+        <div class="field">
+          <div class="ui left icon input">
+            <i class="user icon"></i>
+            <input type="email" id="login-email" placeholder="E-mail address" required>
+          </div>
+        </div>
+        <div class="field">
+          <div class="ui left icon input">
+            <i class="lock icon"></i>
+            <input type="password" id="login-password" placeholder="Password" required>
+          </div>
+        </div>
+        <button type="submit" class="ui fluid large teal submit button" id="login-submit-btn">Login</button>
+      </form>
+      <div class="ui error message" id="login-error" style="display: none;"></div>
+    </div>
+
+    <!-- DASHBOARD CONTAINER -->
+    <div id="dashboard-container" style="display: none;">
+      
+      <!-- Role Level Banner -->
+      <div class="ui icon message info" id="role-banner">
+        <i class="shield alternate icon"></i>
+        <div class="content">
+          <div class="header" id="banner-title">Access Level</div>
+          <p id="banner-desc">Scope description based on user level.</p>
+        </div>
+      </div>
+
+      <!-- Add Data Form -->
+      <div class="ui segment">
+        <h3 class="ui header teal"><i class="plus circle icon"></i> Add New Record</h3>
+        <form class="ui form" id="data-form">
+          <div class="field">
+            <label>Title</label>
+            <input type="text" id="record-title" placeholder="Enter title" required>
+          </div>
+          <div class="field">
+            <label>Details</label>
+            <textarea id="record-details" rows="2" placeholder="Enter details..." required></textarea>
+          </div>
+          <button class="ui button teal" type="submit" id="save-btn">
+            <i class="save icon"></i> Submit Record
+          </button>
+        </form>
+      </div>
+
+      <!-- Data Display Table -->
+      <div class="ui segment">
+        <h3 class="ui header teal"><i class="table icon"></i> Records List</h3>
+        <div class="ui active loader" id="table-loader"></div>
+        <table class="ui selectable celled table" id="records-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Timestamp</th>
+              <th>User Email</th>
+              <th>Region</th>
+              <th>Title</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- jQuery & Semantic UI JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- App Script -->
+  <script src="app.js" defer></script>
+</body>
+</html>
